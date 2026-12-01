@@ -7,6 +7,7 @@ CPPFLAGS := -Iinclude
 
 ifeq ($(OS),Windows_NT)
 SHELL := cmd.exe
+LDLIBS += -lgdi32 -luser32
 EXEEXT := .exe
 MKDIR_BUILD = if not exist "$(BUILD_DIR)" mkdir "$(BUILD_DIR)"
 TOUCH = type nul > $@
@@ -33,7 +34,7 @@ all: build
 build: $(TARGET)
 
 $(TARGET): $(OBJECTS) | $(BUILD_DIR)/.dir
-	$(CXX) $(OBJECTS) -o $@
+	$(CXX) $(OBJECTS) $(LDFLAGS) $(LDLIBS) -o $@
 
 $(BUILD_DIR)/%.o: src/%.cpp | $(BUILD_DIR)/.dir
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -MMD -MP -c $< -o $@
@@ -43,7 +44,7 @@ $(BUILD_DIR)/.dir:
 	$(TOUCH)
 
 run: build
-	$(RUN_TARGET)
+	$(RUN_TARGET) $(ARGS)
 
 clean:
 	$(REMOVE_BUILD)
