@@ -7,11 +7,11 @@ namespace VirtualEngine {
     class Ram {
 
         private:
-            uint8_t memory[256] = {};
+            uint16_t ram[32768] = {};
             
         public:
-            void write(uint32_t address, uint8_t value);
-            uint8_t read(uint32_t address);
+            void write(uint16_t address, uint8_t value);
+            uint8_t read(uint16_t address);
     };
 }
 

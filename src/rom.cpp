@@ -2,6 +2,6 @@
 
 
 
-uint8_t VirtualEngine::Rom::read(uint32_t address) {
-    return memory[address];
+uint8_t VirtualEngine::Rom::read(uint16_t address) {
+    return rom[address];
 }

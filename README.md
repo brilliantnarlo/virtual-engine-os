@@ -37,3 +37,11 @@ Output:
 ```bash
 0
 ```
+
+
+### Steps
+
+Write to RAM memory
+Read from RAM to CPU Registers
+Perform CPU instruction
+Write the result back into RAM memory

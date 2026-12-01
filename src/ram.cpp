@@ -2,10 +2,10 @@
 
 
 
-void VirtualEngine::Ram::write(uint32_t address, uint8_t value) {
-    memory[address] = value;
+void VirtualEngine::Ram::write(uint16_t address, uint8_t value) {
+    ram[address] = value;
 }
 
-uint8_t VirtualEngine::Ram::read(uint32_t address) {
-    return memory[address];
+uint8_t VirtualEngine::Ram::read(uint16_t address) {
+    return ram[address];
 }

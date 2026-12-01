@@ -1,16 +1,20 @@
 #include "../include/memory.h"
 
 
-VirtualEngine::Memory::Memory(std::size_t size) : ram(size, 0) {}
 
-uint8_t VirtualEngine::Memory::read(uint32_t address) {
-    return ram.at(address);
+uint8_t VirtualEngine::Memory::read(uint16_t address) {
+
+    if (address < 0x8000) {
+        return rom.read(address);
+    }
+
+    return ram.read(address - 0x8000);
 }
 
-void VirtualEngine::Memory::write(uint32_t address, uint8_t value) {
-    ram.at(address) = value;
+
+void VirtualEngine::Memory::write(uint16_t address, uint8_t value) {
+    if (address >= 0x8000) {
+        ram.write(address - 0x8000, value);
+    }
 }
 
-std::size_t VirtualEngine::Memory::get_size() {
-    return ram.size();
-}
