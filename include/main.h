@@ -1,7 +1,10 @@
 #ifndef MAIN_H
 #define MAIN_H
 
-#include "../include/memory.h"
+#include "memory.h"
+#include "registers.h"
+#include "ram.h"
+#include "rom.h"
 
 namespace VirtualEngine {
 

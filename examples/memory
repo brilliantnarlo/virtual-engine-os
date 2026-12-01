@@ -1,0 +1,32 @@
+#include <iostream>
+
+#include "../include/main.h"
+
+
+
+int VirtualEngine::Main::main(int argc, char** argv) {
+
+    VirtualEngine::Memory memory(64 * 1024);
+
+    memory.write(0x0000, 10);
+    memory.write(0x0001, 30);
+    memory.write(0x1000, 210);
+
+    std::cout << "Memory: " << memory.get_size() << std::endl;
+    std::cout << "Address 0x0000: "
+              << static_cast<int>(
+                     memory.read(0x1000)
+                 )
+              << '\n';
+
+
+
+    return 0;
+}
+
+
+
+int main(int argc, char** argv) {
+    VirtualEngine::Main app;
+    return app.main(argc, argv);
+}
