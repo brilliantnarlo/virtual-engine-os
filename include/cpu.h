@@ -13,7 +13,7 @@ namespace VirtualEngine {
 
         public:
             void reset();
-            uint8_t fetchByte(VirtualEngine::Registers& cpu, VirtualEngine::Memory& memory);
+            uint8_t fetchByte();
             void fetchInstruction();
             void jump(uint16_t address);
 

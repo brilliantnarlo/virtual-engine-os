@@ -6,9 +6,9 @@ void VirtualEngine::CPU::reset() {
 }
 
 
-uint8_t VirtualEngine::CPU::fetchByte(VirtualEngine::Registers& cpu, VirtualEngine::Memory& memory) {
-    uint8_t data = memory.read(cpu.PC);
-    cpu.PC++;
+uint8_t VirtualEngine::CPU::fetchByte() {
+    uint8_t data = memory.read(registers.PC);
+    registers.PC++;
     return data;
 }
 
